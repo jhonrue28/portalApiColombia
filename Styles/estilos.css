@@ -1,0 +1,245 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+:root {
+  --amarillo-pastel: #FFF5B7;
+  --amarillo-borde:  #E8D44D;
+  --azul-pastel:     #C8DEFF;
+  --azul-borde:      #7AAEE8;
+  --rojo-pastel:     #FFCDD2;
+  --rojo-borde:      #E57373;
+
+  --texto-header:    #3A2800;
+  --texto-main:      #1A2E4A;
+  --texto-footer:    #5C1010;
+  --texto-btn-index: #1A2E4A;
+  --texto-btn-header:#3A2800;
+
+  --btn-index-bg:    #A8C7FA;
+  --btn-index-hover: #7AAEE8;
+  --btn-header-bg:   #FFE082;
+  --btn-header-hover:#F9C820;
+}
+
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #F5F5F5;
+}
+
+
+header {
+  background-color: var(--amarillo-pastel);
+  border-bottom: 2px solid var(--amarillo-borde);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+header h2 {
+  color: var(--texto-header);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-align: right;
+  flex: 1;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+  order: 99;
+}
+
+#btn4, #btn5, #btn6, #btn7 {
+  background-color: var(--btn-header-bg);
+  border: 1.5px solid var(--amarillo-borde);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--texto-btn-header);
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+#btn4:hover, #btn5:hover, #btn6:hover, #btn7:hover {
+  background-color: var(--btn-header-hover);
+  transform: translateY(-1px);
+}
+
+#btn4 a, #btn5 a, #btn6 a, #btn7 a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+main {
+  background-color: var(--azul-pastel);
+  border-bottom: 2px solid var(--azul-borde);
+  flex: 1;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 22px;
+  color: var(--texto-main);
+}
+
+main h1 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--texto-main);
+  margin-bottom: 8px;
+}
+
+main p {
+  font-size: 1rem;
+  color: var(--texto-main);
+}
+
+
+main img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+
+#contenedores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+#proceso {
+  text-align: center;
+  color: var(--texto-main);
+  font-size: 0.95rem;
+}
+
+
+#btn1, #btn2, #btn3 {
+  background-color: var(--btn-index-bg);
+  border: 2px solid var(--azul-borde);
+  border-radius: 14px;
+  padding: 20px 48px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--texto-btn-index);
+  min-width: 190px;
+  transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+#btn1:hover, #btn2:hover, #btn3:hover {
+  background-color: var(--btn-index-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 16px rgba(0,0,0,0.15);
+}
+
+#btn1 a, #btn2 a, #btn3 a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+main > #btn1,
+main > #btn2,
+main > #btn3 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+main:has(#btn1) {
+  flex-direction: column;
+}
+
+
+
+@media (min-width: 640px) {
+  main:has(#btn1) {
+    flex-direction: column; 
+  }
+
+
+  main > #btn1 { order: 2; }
+  main > #btn2 { order: 2; }
+  main > #btn3 { order: 2; }
+  main > h1    { order: 1; }
+
+  main:has(#btn1) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+  }
+
+  main:has(#btn1) > h1 {
+    flex: 0 0 100%;
+    margin-bottom: 12px;
+  }
+}
+
+
+footer {
+  background-color: var(--rojo-pastel);
+  border-top: 2px solid var(--rojo-borde);
+  padding: 18px 24px 20px;
+  text-align: center;
+  color: var(--texto-footer);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.8;
+
+
+footer p {
+  margin: 2px 0;
+}
+
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  header h2 {
+    width: 100%;
+    text-align: right;
+  }
+
+  #btn4, #btn5, #btn6, #btn7 {
+    width: 100%;
+    text-align: center;
+  }
+
+  #btn1, #btn2, #btn3 {
+    width: 85%;
+    padding: 16px 20px;
+    font-size: 1rem;
+  }
+}}
